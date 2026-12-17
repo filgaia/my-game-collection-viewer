@@ -30,6 +30,8 @@ function Main({ games: api }: { games: GamesApi }) {
     flexDirection: "column",
     gap: "2px",
     py: 2,
+    px: 1,
+    minW: 0,
     fontSize: "0.8125rem",
     fontWeight: 500,
     textTransform: "uppercase",
