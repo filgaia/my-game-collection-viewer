@@ -6,6 +6,14 @@
 
 See the site [online](https://filgaia.github.io/my-game-collection-viewer).
 
+## Install on a phone
+
+The same React app serves desktop and mobile. Open the site above in Chrome on Android and choose **Install app** or **Add to Home screen** from the menu. On iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**.
+
+After the first online visit finishes caching, you can reopen the viewer offline with the default build snapshot or bundled fallback collection. Live updates, other share keys and remote cover images require a connection. Close all open copies and reopen to pick up a downloaded update.
+
+To test installation locally, run `npm run build` and `npm run preview` from `web/`. Use the localhost URL Vite prints. The service worker runs only in production builds and requires HTTPS or localhost.
+
 ## Development
 
 The web app is a React, TypeScript, and Vite application in `web/`. Use Node.js 22 and npm.
@@ -29,7 +37,7 @@ The GitHub Pages workflow builds `web/` and deploys its `build/` directory.
 
 The web app loads your collection and wishlist from the public share links of [Deku Deals](https://www.dekudeals.com/). With your share key:
 
-You can find the sahre key under your collection or wishlist as Share: https://www.dekudeals.com/wishlist/<key> or https://www.dekudeals.com/collection/<key>
+You can find the share key under your collection or wishlist as Share: https://www.dekudeals.com/wishlist/<key> or https://www.dekudeals.com/collection/<key>
 
 No login or cookie is needed. If the data cannot be loaded (no key, invalid key), the app falls back to `web/src/data/db.json` and the **Unlocks** tab is disabled.
 

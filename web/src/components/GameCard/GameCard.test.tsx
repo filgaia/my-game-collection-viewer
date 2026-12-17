@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react";
+import { fireEvent, render, waitFor } from "@testing-library/react";
 import GameCard from "./GameCard";
 
 vi.mock("../GameCover/GameCover", () => ({ default: () => <div data-testid="cover" /> }));
@@ -19,6 +19,13 @@ describe("GameCard", () => {
     const link = view.getByLabelText("Open Game");
     expect(link).toHaveAttribute("href", game.link);
     expect(link).toHaveAttribute("target", "_blank");
+  });
+
+  it("opens notes on tap without hovering", async () => {
+    const view = render(<GameCard game={game} onLabelClick={vi.fn()} />);
+    expect(view.queryByText("A note")).toBeNull();
+    fireEvent.click(view.getByLabelText("Notes for Game"));
+    await waitFor(() => expect(view.getByText("A note")).toBeVisible());
   });
 
   it("calls onLabelClick with the label id", () => {

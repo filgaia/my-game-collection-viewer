@@ -15,20 +15,21 @@ function Header({ onSort }: HeaderProps) {
       as="header"
       w="100%"
       h="56px"
-      px={4}
+      px={{ base: 2, sm: 4 }}
       align="center"
       bg="#1976d2"
       color="white"
       boxShadow="0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12)"
     >
       <Icon as={MdGames} w={6} h={6} />
-      <Heading as="h1" flexGrow={1} fontSize="xl" fontWeight={500} textAlign="center">
+      <Heading as="h1" flexGrow={1} fontSize={{ base: "md", sm: "xl" }} fontWeight={500} textAlign="center">
         My Game Collection Viewer
       </Heading>
       <Tooltip label="Order list">
         <IconButton
           aria-label="Order list"
           icon={<Icon as={MdSortByAlpha} w={6} h={6} />}
+          minW="44px" h="44px"
           variant="ghost"
           color="inherit"
           _hover={{ bg: "whiteAlpha.200" }}
@@ -39,6 +40,7 @@ function Header({ onSort }: HeaderProps) {
         <IconButton
           aria-label="Toggle color mode"
           icon={<Icon as={isDark ? MdLightMode : MdDarkMode} w={6} h={6} />}
+          minW="44px" h="44px"
           variant="ghost"
           color="inherit"
           _hover={{ bg: "whiteAlpha.200" }}
