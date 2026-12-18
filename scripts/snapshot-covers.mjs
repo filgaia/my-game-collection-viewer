@@ -4,7 +4,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { coverKey, diffCovers, normalizeName, pickGame } from "./covers-lib.mjs";
 
-// Local runs: load web/.env.local (Vite does it for the app, not for node scripts); CI sets real env vars
+// Local runs: load .env.local (Vite does it for the app, not for node scripts); CI sets real env vars
 try {
   process.loadEnvFile(new URL("../.env.local", import.meta.url));
 } catch {}

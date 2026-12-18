@@ -26,25 +26,21 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Install
-        working-directory: ./web
         run: npm ci
 
       - name: Test
-        working-directory: ./web
         run: npx vitest run
 
       - name: Snapshot lists
-        working-directory: ./web
         continue-on-error: true
         env:
           VITE_DEKUDEALS_KEY: ${{ secrets.VITE_DEKUDEALS_KEY }}
         run: npm run snapshot:lists
 
       - name: Snapshot covers
-        working-directory: ./web
         continue-on-error: true
         env:
           SGDB_API_KEY: ${{ secrets.SGDB_API_KEY }}
@@ -53,7 +49,6 @@ jobs:
 
       # --ignore-scripts skips the prebuild hook: both snapshots already ran above, as separate steps
       - name: Build
-        working-directory: ./web
         env:
           VITE_DEKUDEALS_KEY: ${{ secrets.VITE_DEKUDEALS_KEY }}
         run: npm run build --ignore-scripts
@@ -61,7 +56,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: web/build
+          path: build
 
   deploy:
     needs: build
