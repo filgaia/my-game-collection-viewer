@@ -61,7 +61,14 @@ The GitHub Pages workflow builds the app from the repository root and deploys th
 
 ### Optional Codex skills
 
-To use OrchestKit with Codex, follow the [OrchestKit installation guide](https://github.com/yonatangross/orchestkit#install) and run the starter-set command from this repository root. Choose Codex and project scope if prompted. Git ignores the installed skills and the installer's lockfile.
+Use [Vite React Best Practices](https://github.com/claudiocebpaz/vite-react-best-practices) for Vite and React guidance and [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills) for frontend review and development workflows. Install them for Codex from the repository root.
+
+```sh
+npx skills add claudiocebpaz/vite-react-best-practices --agent codex --yes
+npx skills add vercel-labs/agent-skills --agent codex --yes
+```
+
+Git ignores the installed skills and the installer's lockfile.
 
 ## Data sources
 
