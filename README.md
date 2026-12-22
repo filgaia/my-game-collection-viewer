@@ -16,7 +16,7 @@ To test installation locally, run `npm run build` and `npm run preview` from the
 
 ## Development
 
-The app uses React Hooks, TypeScript, Chakra UI and Vite. Tests use Vitest and Testing Library. Run commands from the repository root with Node.js 22 and npm. If you use nvm, run `nvm use` to select the version in `.nvmrc`.
+The app uses React Hooks, TypeScript, Chakra UI and Vite. Tests use Vitest and Testing Library. Run commands from the repository root with Node.js 26 and npm. If you use nvm, run `nvm use` to select the version in `.nvmrc`. The GitHub Pages workflow reads the same file.
 
 ```sh
 npm ci
@@ -31,6 +31,10 @@ npm run build
 ```
 
 The GitHub Pages workflow builds the app from the repository root and deploys the `build/` directory.
+
+### Optional Codex skills
+
+To use OrchestKit with Codex, follow the [OrchestKit installation guide](https://github.com/yonatangross/orchestkit#install) and run the starter-set command from this repository root. Choose Codex and project scope if prompted. Git ignores the installed skills and the installer's lockfile.
 
 ## Data sources
 

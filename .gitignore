@@ -36,3 +36,8 @@ yarn.lock
 
 # Local requirements
 /docs/
+
+# Local agent skills
+/.agents/
+/skills-lock.json
+/skills.lock

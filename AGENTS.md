@@ -4,7 +4,7 @@ Maintain this React PWA as a frontend engineer. Preserve the user's catalog acro
 
 ## Commands
 
-Run from the repository root with Node.js 22 (`.nvmrc`) and npm.
+Run from the repository root with Node.js 26 (`.nvmrc`) and npm.
 
 ```sh
 npm ci                                         # Install locked dependencies
