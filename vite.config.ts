@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: false, // public/manifest.json uses URLs relative to the Pages subdirectory
       injectRegister: "script-defer",
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico}", "manifest.json", "images/*icon.png", "images/logo*.png", "api/snapshot/*.json"],
+        globPatterns: ["**/*.{js,css,html,ico}", "favicon.svg", "manifest.json", "images/*icon.png", "images/logo*.png", "api/snapshot/*.json"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: "index.html",
       },
