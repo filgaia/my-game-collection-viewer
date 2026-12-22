@@ -71,6 +71,15 @@ npx skills add VelimirMueller/code-context-mcp --skill set-up-pwa -a codex -y
 
 Git ignores the installed skills and the installer's lockfile.
 
+Use [Microsoft Playwright CLI](https://github.com/microsoft/playwright-cli#installing-skills) for browser checks such as offline reloads and catalog persistence. Install the CLI and its Codex skill from the repository root.
+
+```sh
+npm install -g @playwright/cli@latest
+playwright-cli install --skills=agents
+```
+
+The installer puts the skill in `.agents/skills/`. Git ignores the local Playwright CLI config and browser output.
+
 ## Data sources
 
 The web app loads your collection and wishlist from the public share links of [Deku Deals](https://www.dekudeals.com/). With your share key:

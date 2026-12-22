@@ -41,3 +41,7 @@ yarn.lock
 /.agents/
 /skills-lock.json
 /skills.lock
+
+# Local Playwright CLI configuration and output
+/.playwright/cli.config.json
+/.playwright-cli/
