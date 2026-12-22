@@ -14,6 +14,33 @@ After the first online visit finishes caching, you can reopen the viewer offline
 
 To test installation locally, run `npm run build` and `npm run preview` from the repository root. Use the localhost URL Vite prints. The service worker runs only in production builds and requires HTTPS or localhost.
 
+## Steam import setup (planned)
+
+These steps describe the proposed release. The current app still uses [Deku Deals](#data-sources). The Steam workflow step, settings and import controls are pending implementation. Adding a secret alone will have no effect today.
+
+| How you open the app | Steam collection | Saved games | First launch without a collection |
+| --- | --- | --- | --- |
+| Browser tab, including mobile | Site owner's published snapshot | Project-specific `localStorage` | Labeled sample catalog |
+| Installed app, including desktop | Your own Steam account | Private `catalog.json` with JSON export | Empty catalog with import and manual entry |
+
+### Browser setup for the site owner
+
+[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) serves static files. GitHub Actions will fetch the library during deployment. **Anyone who can access the site can download the published game list.** Skip this setup if you want to keep that list private.
+
+1. Sign in to [Steam's Web API key page](https://steamcommunity.com/dev/apikey) and obtain a key for your application. Find your numeric SteamID64 in [Steam account details](https://store.steampowered.com/account/). The key authorizes requests and the ID identifies the library.
+2. In the GitHub repository, open **Settings → Secrets and variables → Actions**. Under **Secrets**, choose [New repository secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) and save the key as `STEAM_API_KEY`. Under **Variables**, create `STEAM_ID64` with the numeric ID. Never put the key in a `VITE_*` variable.
+3. Open **Actions → Build and Deploy → Run workflow**, select `master` and run it. After deployment, open the site in a browser tab. A first visit loads the published collection and saves it to that browser's local storage.
+4. To refresh from Steam, rerun the workflow. In the browser choose **Check for updates** to merge the latest published games with your edits. Other visitors never need your key.
+
+### Installed app setup for a player
+
+1. [Install the app](#install-on-a-phone) and launch it from its icon. Obtain your own [Steam Web API key](https://steamcommunity.com/dev/apikey) and [SteamID64](https://store.steampowered.com/account/).
+2. Open **Settings → Steam**. Select a compatible local browser extension or enter the HTTPS address of a CORS proxy you control. The extension must support the installed app on your device. If neither is available, choose **Open JSON** or **Add game**.
+3. Enter your SteamID64 and paste your key into the masked field. Choose **Import games**. Review the game count before changing an existing collection. The app clears the key after the request. Enter it again for each refresh.
+4. Reopen the app to use your saved collection offline. Choose **Export JSON** for a portable backup. If private file storage is unavailable, use **Save JSON** and reopen the downloaded file with **Open JSON**.
+
+**Keep the key private.** A proxy can read credentials it forwards. Never use a public CORS relay, including the one described below for Deku Deals. Review [Steam's API terms](https://steamcommunity.com/dev/apiterms) before use. The key stays out of catalog files, browser storage and logs.
+
 ## Development
 
 The app uses React Hooks, TypeScript, Chakra UI and Vite. Tests use Vitest and Testing Library. Run commands from the repository root with Node.js 26 and npm. If you use nvm, run `nvm use` to select the version in `.nvmrc`. The GitHub Pages workflow reads the same file.
