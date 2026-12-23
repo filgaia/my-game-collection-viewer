@@ -63,6 +63,7 @@ Check `git status --short` before editing. Preserve unrelated work, including un
 
 ## Boundaries
 
+- Consider new agent skills only if they work with the repo's existing tools and dependencies. Ask for approval before adding a skill.
 - **Always** validate imports before replacing data, keep test fixtures out of runtime code and document changes to commands or deployment. Treat every file under `public/` or `build/` as publicly readable.
 - **Ask first** when the task leaves a consequential choice unresolved, such as publishing a personal library, discarding saved data or provisioning a paid service.
 - **Never** expose API credentials through `VITE_*`, browser storage, logs or artifacts. Scope GitHub Actions secrets to the step that needs them. Never hand-edit generated snapshots, `build/` or `node_modules/`, or remove a failing test just to pass CI.
